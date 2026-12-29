@@ -1,0 +1,11 @@
+language,pack,valid_from,price
+Tamil,Monthly,2023-01-01,99
+Tamil,Monthly,2025-04-01,129
+Tamil,Quarterly,2023-01-01,199
+Tamil,Quarterly,2024-07-01,249
+Tamil,Yearly,2023-01-01,399
+Telugu,Monthly,2023-01-01,99
+Telugu,Quarterly,2023-01-01,199
+Telugu,Quarterly,2025-03-01,149
+Telugu,Yearly,2023-01-01,399
+Telugu,Yearly,2025-06-01,699
