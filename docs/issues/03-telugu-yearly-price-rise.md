@@ -18,4 +18,4 @@ The business needs to decide whether to keep the new price. Answer:
 to get the numbers (`analysis/`), in one pull request. Changes to the toolkit itself are welcome if the analysis
 needs them; keep them in the same pull request, with tests.
 
-We care more about whether your conclusion is right, and how clearly you show why, than about polish.
+A correct conclusion, clearly supported, matters more than polish.

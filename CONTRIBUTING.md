@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for helping. Three issues are open, in `docs/issues/`:
+Thanks for helping. Open issues are listed on the repository's Issues page; their text is also in `docs/issues/`:
 
 | # | Issue | Kind |
 |---|---|---|
@@ -10,12 +10,9 @@ Thanks for helping. Three issues are open, in `docs/issues/`:
 
 ## How to work
 
-1. **Fork** this repository to your own account and keep your fork **private** if you can, or at least do not
-   open pull requests against this repository.
-2. For each issue, create a branch (`fix/positive-elasticity`, `feature/placebo`, `analysis/yearly-rise`) and
-   open a **pull request inside your own fork**, from that branch into your fork's `main`. One issue, one pull
-   request.
-3. Send us the link to your fork when you are done.
+1. Fork the repository.
+2. For each issue, create a branch (`fix/positive-elasticity`, `feature/placebo`, `analysis/yearly-rise`).
+3. Open one pull request per issue.
 
 ## What a good pull request looks like
 
@@ -28,10 +25,9 @@ Thanks for helping. Three issues are open, in `docs/issues/`:
 - **Honest about limits**: if a number could be wrong, say how and why.
 - **Readable**: names that say what things are, comments where the why is not obvious, the existing style.
 
-## Using AI tools
+## Tools
 
-You may use any tools, AI assistants included. You are responsible for every line and every claim in your pull
-requests, and we will ask you to walk us through them.
+Use any tools you like. You are responsible for every line and every claim in your pull request.
 
 ## Setup
 
