@@ -18,14 +18,13 @@ An elasticity of -0.5 means a 10% price rise lowers the renewal rate by about 5%
 from __future__ import annotations
 
 import math
-PLACEBO_TOLERANCE = 0.25
 import pandas as pd
 
 from .events import PriceEvent
 from .matching import habit_mix, reweighted_rate
 
 LANGUAGES = ("Telugu", "Tamil")
-
+PLACEBO_TOLERANCE = 0.25
 
 def control_language(language: str) -> str:
     return next(l for l in LANGUAGES if l != language)
@@ -106,19 +105,17 @@ def halves(df: pd.DataFrame, event: PriceEvent) -> tuple[float, float]:
         out.append(did / math.log(event.price_after / event.price_before))
     return out[0], out[1]
 
-def placebo(df: pd.DataFrame, event: PriceEvent) ->  tuple[float, bool]:
-    # 1. placebo date = real change date minus one window (event.window_months)
-    placebo_date= event.change_date- pd.DateOffset(months=event.window_months)
-    # 2. four fake groups = windows(df, event, <placebo date>)
-    cells= windows(df,event,placebo_date)
-    # 3. log_did of those groups
-    did,_ = log_did(cells)
+
+def placebo(df: pd.DataFrame, event: PriceEvent) -> tuple[float, bool]:
+    """The elasticity a fake change one window early would show, and whether it is within the tolerance.
+      
+    Read exactly like the real change; a placebo that cannot be read (NaN) does not pass."""
+    placebo_date = event.change_date - pd.DateOffset(months=event.window_months)
+    did, _ = log_did(windows(df, event, placebo_date))
     price_move = math.log(event.price_after / event.price_before)
-    # 4. divide by the real price move, as estimate() does -> placebo elasticity
     elasticity = did / price_move if price_move else float("nan")
-    # 5. passes only if the elasticity is a number AND its absolute value is at most 0.25
-    passed= not math.isnan(elasticity) and abs(elasticity)<=PLACEBO_TOLERANCE
-    return elasticity, passed
+    return elasticity, not math.isnan(elasticity) and abs(elasticity) <= PLACEBO_TOLERANCE
+
 
 def steady(early: float, late: float) -> bool:
     """Both halves readable and pointing the same way."""
