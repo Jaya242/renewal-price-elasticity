@@ -18,13 +18,16 @@ An elasticity of -0.5 means a 10% price rise lowers the renewal rate by about 5%
 from __future__ import annotations
 
 import math
+
 import pandas as pd
 
 from .events import PriceEvent
 from .matching import habit_mix, reweighted_rate
 
 LANGUAGES = ("Telugu", "Tamil")
+# A placebo passes when its elasticity is within this distance of zero.
 PLACEBO_TOLERANCE = 0.25
+
 
 def control_language(language: str) -> str:
     return next(l for l in LANGUAGES if l != language)

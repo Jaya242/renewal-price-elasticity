@@ -29,9 +29,8 @@ def main() -> None:
     print(f"{'price change':<44} {'elasticity':>10} {'early':>7} {'late':>7}  {'steady':<6} {'placebo':>8}  pass")
     for r in results:
         print(f"{r['event']:<44} {r['elasticity']:>10.2f} {r['elasticity_early']:>7.2f} "
-            f"{r['elasticity_late']:>7.2f}  {'yes' if r['steady'] else 'no':<6} "
-            f"{r['placebo_elasticity']:>8.2f}  {'yes' if r['placebo_pass'] else 'no'}")
-
+              f"{r['elasticity_late']:>7.2f}  {'yes' if r['steady'] else 'no':<6} "
+              f"{r['placebo_elasticity']:>8.2f}  {'yes' if r['placebo_pass'] else 'no'}")
 
 
 if __name__ == "__main__":
