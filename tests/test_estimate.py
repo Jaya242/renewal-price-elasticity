@@ -13,7 +13,8 @@ DRIFT_START = pd.Timestamp("2024-11-01")
 
 def synthetic(n_per_month=4000, effect=0.0, seed=1, drift=0.0):
     """Two languages, one pack, renewal 50% everywhere; the treated product's rate is multiplied by
-    (1 + effect) from the change date. The habit mix never changes."""
+    (1 + drift) from DRIFT_START, before the change, and by (1 + effect) from the change date.
+    The habit mix never changes."""
     rng = np.random.default_rng(seed)
     rows = []
     for language in ("Telugu", "Tamil"):
@@ -62,19 +63,18 @@ class Placebo(unittest.TestCase):
         result = estimate(synthetic(effect=0.0), EVENT)
         self.assertTrue(result["placebo_pass"])
         self.assertLess(abs(result["placebo_elasticity"]), 0.25)
+
     def test_a_drift_before_the_change_fails_the_placebo(self):
         result = estimate(synthetic(drift=0.2), EVENT)
         self.assertFalse(result["placebo_pass"])
         self.assertGreater(abs(result["placebo_elasticity"]), 0.25)
+
     def test_a_placebo_with_no_data_that_far_back_does_not_pass(self):
         df = synthetic()
-        df = df[df["expiry_date"] >= pd.Timestamp("2024-11-01")]
-        result = estimate(df, EVENT) 
+        df = df[df["expiry_date"] >= pd.Timestamp("2024-11-01")]  # nothing left in the fake before window
+        result = estimate(df, EVENT)
         self.assertFalse(result["placebo_pass"])
         self.assertTrue(math.isnan(result["placebo_elasticity"]))
-
-
-    
 
 
 class PriceEvents(unittest.TestCase):
